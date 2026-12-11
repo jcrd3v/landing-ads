@@ -155,17 +155,34 @@ const waHref =
 			</div>
 		</section>
 
-		<!-- Llamada final -->
-		<section id="contacto" class="scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
-			<div class="frame relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-bubble px-6 py-16 text-center md:py-24" style="--shadow: var(--color-teal)">
-				<div class="pat-dots absolute inset-y-0 left-0 w-1/4 opacity-30" style="--pc: var(--color-white, #fff)"></div>
-				<div class="pat-checker absolute top-0 right-0 h-32 w-32 opacity-25" style="--pc: var(--color-ink)"></div>
-				<Shape kind="circle" fill="var(--color-lemon)" class="bob absolute top-8 left-[12%] hidden h-16 w-16 md:block" />
-				<Shape kind="triangle" fill="var(--color-teal)" class="bob absolute top-14 right-[14%] hidden h-14 w-14 md:block" style="--r: -10deg" />
-				<img src="/images/azul-640.webp" loading="lazy" alt="" class="pointer-events-none absolute -right-20 -bottom-8 hidden w-[360px] lg:block" />
-				<img src="/images/rosa-640.webp" loading="lazy" alt="" class="pointer-events-none absolute -bottom-8 -left-20 hidden w-[330px] lg:block" />
+		<!-- Llamada final: el fondo rosa se recorta, los carritos no -->
+		<section id="contacto" class="scroll-mt-24 overflow-x-clip px-5 py-20 md:px-8 md:py-28">
+			<div class="relative mx-auto max-w-7xl px-6 py-16 text-center md:py-24">
+				<div class="frame absolute inset-0 overflow-hidden rounded-[2rem] bg-bubble" style="--shadow: var(--color-teal)">
+					<div class="pat-dots absolute inset-y-0 left-0 w-1/4 opacity-30" style="--pc: var(--color-white, #fff)"></div>
+					<div class="pat-checker absolute top-0 right-0 h-32 w-32 opacity-25" style="--pc: var(--color-ink)"></div>
+					<Shape kind="circle" fill="var(--color-lemon)" class="bob absolute top-8 left-[12%] hidden h-16 w-16 md:block" />
+					<Shape kind="triangle" fill="var(--color-teal)" class="bob absolute top-14 right-[14%] hidden h-14 w-14 md:block" style="--r: -10deg" />
+				</div>
 
-				<div class="relative">
+				<div class="absolute -bottom-10 -left-10 z-20 hidden w-[250px] lg:block xl:-left-16 xl:w-[330px]">
+					<img
+						src="/images/rosa-640.webp"
+						loading="lazy"
+						alt=""
+						class="w-full drop-shadow-[8px_10px_0_rgba(38,36,81,0.25)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:-rotate-3 hover:scale-110"
+					/>
+				</div>
+				<div class="absolute -right-10 -bottom-10 z-20 hidden w-[260px] lg:block xl:-right-16 xl:w-[350px]">
+					<img
+						src="/images/azul-640.webp"
+						loading="lazy"
+						alt=""
+						class="w-full drop-shadow-[8px_10px_0_rgba(38,36,81,0.25)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:rotate-3 hover:scale-110"
+					/>
+				</div>
+
+				<div class="relative z-10">
 					<h2 class="stamp mx-auto max-w-2xl font-display text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1.02] text-white" style="--stamp-a: var(--color-ink); --stamp-b: var(--color-lemon)">
 						¿Cuál se lleva tu peque?
 					</h2>
