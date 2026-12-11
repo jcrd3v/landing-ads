@@ -25,7 +25,7 @@ const { products = [] } = Astro.props;
 
     <!-- Gallery Section -->
     <div
-      id="modal-gallery-pane" class="w-full md:w-1/2 p-6 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink flex flex-col gap-4 transition-[background-color] duration-500"
+      id="modal-gallery-pane" class="gallery-tint w-full md:w-1/2 p-6 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink flex flex-col gap-4 "
     >
       <div
         class="aspect-[4/3] flex-shrink-0"
@@ -226,8 +226,7 @@ const { products = [] } = Astro.props;
   function updateGallery() {
     // Main image is the selected color image
     mainImage.src = selectedColor.imageUrl;
-    const softs = ["var(--color-teal-soft)", "var(--color-bubble-soft)", "var(--color-lemon-soft)", "var(--color-sky-soft)", "var(--color-grape-soft)"];
-    galleryPane.style.background = `radial-gradient(ellipse 70% 45% at 50% 32%, #fff 0 50%, ${softs[products.indexOf(currentProduct) % softs.length]} 100%)`;
+    galleryPane.style.setProperty("--tint", `color-mix(in srgb, ${selectedColor.hex} 30%, #ffffff)`);
 
     // Thumbnails: Color images + Gallery images
     // We'll show the current color image first, then gallery
@@ -256,6 +255,15 @@ const { products = [] } = Astro.props;
 </script>
 
 <style>
+  @property --tint {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #ffffff;
+  }
+  .gallery-tint {
+    background: radial-gradient(ellipse 70% 45% at 50% 32%, #fff 0 42%, var(--tint) 100%);
+    transition: --tint 0.45s ease;
+  }
   dialog::backdrop {
     animation: slide-up 0.3s ease-out;
   }

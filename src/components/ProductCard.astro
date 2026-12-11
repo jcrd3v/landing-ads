@@ -13,6 +13,8 @@ const discount =
     : 0;
 const fmt = (n: number) => n.toLocaleString("es-PE");
 const first = product.colors[0];
+// Tono suave del color del carrito para el fondo de la baldosa
+const tint = (hex: string) => `color-mix(in srgb, ${hex} 30%, #ffffff)`;
 // Miniatura de 640px para la tarjeta; la foto grande queda para el detalle
 const thumb = (url: string) => (url.startsWith("/") && url.endsWith(".webp") ? url.replace(/\.webp$/, "-640.webp") : url);
 
@@ -40,8 +42,9 @@ const corner = corners[index % corners.length];
   data-product-id={product.id}
 >
   <div
-    class="frame relative aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] sm:rounded-[1.4rem] transition-[transform,box-shadow] duration-200 group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
-    style={`background: radial-gradient(ellipse 62% 58% at 50% 54%, #fff 0 52%, ${t.soft} 100%); --shadow: ${t.strong}`}
+    class="tile frame relative aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] sm:rounded-[1.4rem] group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
+    id={`tile-${product.id}`}
+    style={`--tint: ${tint(first.hex)}; --shadow: ${t.strong}`}
   >
     <div
       class={`absolute h-16 w-16 opacity-70 sm:h-28 sm:w-28 ${t.deco} ${corner}`}
@@ -99,6 +102,7 @@ const corner = corners[index % corners.length];
               title={color.name}
               data-product-id={product.id}
               data-image-url={thumb(color.imageUrl)}
+              data-tint={tint(color.hex)}
               data-color-name={color.name}
               aria-label={`Ver color ${color.name}`}
               aria-pressed={i === 0 ? "true" : "false"}
@@ -118,6 +122,19 @@ const corner = corners[index % corners.length];
 </article>
 
 <style>
+  /* --tint registrado como color para que el cambio de fondo sea animado */
+  @property --tint {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #ffffff;
+  }
+  .tile {
+    background: radial-gradient(ellipse 62% 58% at 50% 54%, #fff 0 45%, var(--tint) 100%);
+    transition:
+      --tint 0.45s ease,
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
   /* Área táctil de 44px aunque el punto se vea más pequeño */
   .color-btn::after {
     content: "";
@@ -136,12 +153,14 @@ const corner = corners[index % corners.length];
 
 <script>
   function selectColor(btn: HTMLButtonElement) {
-    const { productId, imageUrl, colorName } = btn.dataset;
+    const { productId, imageUrl, colorName, tint } = btn.dataset;
     const img = document.getElementById(`img-${productId}`) as HTMLImageElement | null;
     if (img && imageUrl) {
       img.src = imageUrl;
       img.alt = img.alt.replace(/color .*$/, `color ${colorName}`);
     }
+    const tile = document.getElementById(`tile-${productId}`);
+    if (tile && tint) tile.style.setProperty("--tint", tint);
     btn
       .closest(".product-card")
       ?.querySelectorAll<HTMLButtonElement>(".color-btn")
