@@ -41,7 +41,7 @@ const corner = corners[index % corners.length];
 >
   <div
     class="frame relative aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] sm:rounded-[1.4rem] transition-[transform,box-shadow] duration-200 group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
-    style={`background-color: ${t.soft}; --shadow: ${t.strong}`}
+    style={`background: radial-gradient(ellipse 62% 58% at 50% 54%, #fff 0 52%, ${t.soft} 100%); --shadow: ${t.strong}`}
   >
     <div
       class={`absolute h-16 w-16 opacity-70 sm:h-28 sm:w-28 ${t.deco} ${corner}`}
@@ -56,7 +56,7 @@ const corner = corners[index % corners.length];
       height="458"
       decoding="async"
       alt={`${product.modelName} color ${first.name}`}
-      class="relative h-full w-full object-contain p-2.5 mix-blend-multiply sm:p-5 transition-transform duration-500 ease-out group-hover:-rotate-2 group-hover:scale-[1.05]"
+      class="relative h-full w-full object-contain p-2.5 sm:p-5 transition-transform duration-500 ease-out group-hover:-rotate-2 group-hover:scale-[1.05]"
       loading="lazy"
     />
 
