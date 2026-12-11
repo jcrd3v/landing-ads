@@ -1,130 +1,125 @@
 ---
 import type { Product } from "../data/products";
-import { ShoppingCart, Eye } from "lucide-react";
 
 interface Props {
   product: Product;
 }
 
 const { product } = Astro.props;
+const discount =
+  product.oldPrice > product.price
+    ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+    : 0;
+const fmt = (n: number) => n.toLocaleString("es-PE");
+const tint = (hex: string) => `color-mix(in srgb, ${hex} 16%, #ffffff)`;
+const first = product.colors[0];
 ---
 
 <article
-  class="product-card group relative bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl p-4 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col"
+  class="product-card reveal group relative flex cursor-pointer flex-col view-details-btn"
+  data-product-id={product.id}
 >
-  <!-- Image Container -->
   <div
-    class="relative aspect-[4/3] mb-4 overflow-hidden rounded-xl bg-white/10"
+    id={`tile-${product.id}`}
+    class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] transition-[background-color] duration-500"
+    style={`background-color: ${tint(first.hex)}`}
   >
+    <div
+      class="absolute inset-x-[12%] bottom-[10%] h-[10%] rounded-[50%] bg-ink/15 blur-xl transition-transform duration-500 group-hover:scale-90"
+    >
+    </div>
     <img
       id={`img-${product.id}`}
-      src={product.colors[0].imageUrl}
-      alt={product.modelName}
-      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      src={first.imageUrl}
+      alt={`${product.modelName} color ${first.name}`}
+      class="relative h-full w-full object-contain p-6 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]"
       loading="lazy"
     />
 
-    <!-- Discount Badge -->
     {
-      product.oldPrice > product.price && (
-        <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-md">
-          -
-          {Math.round(
-            ((product.oldPrice - product.price) / product.oldPrice) * 100,
-          )}
-          %
-        </div>
+      discount > 0 && (
+        <span class="absolute top-4 left-4 rounded-full bg-sun px-3 py-1 text-sm font-bold text-ink">
+          -{discount}%
+        </span>
       )
     }
   </div>
 
-  <!-- Content -->
-  <div class="flex-1 flex flex-col">
-    <h3 class="text-xl font-bold text-gray-900 mb-1">{product.modelName}</h3>
-
-    <!-- Price -->
-    <div class="flex items-baseline gap-2 mb-3">
-      <span class="text-2xl font-extrabold text-[#187dd3]"
-        >S/ {product.price}</span
-      >
-      {
-        product.oldPrice > product.price && (
-          <span class="text-sm text-gray-500 line-through">
-            S/ {product.oldPrice}
-          </span>
-        )
-      }
+  <div class="flex flex-1 flex-col px-1 pt-4">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="font-display text-xl leading-tight font-bold text-ink">
+        {product.modelName}
+      </h3>
+      <div class="shrink-0 text-right">
+        <div class="font-display text-xl font-bold text-ink">
+          S/ {fmt(product.price)}
+        </div>
+        {
+          discount > 0 && (
+            <div class="text-sm text-ink-soft line-through">
+              S/ {fmt(product.oldPrice)}
+            </div>
+          )
+        }
+      </div>
     </div>
 
-    <!-- Color Selector -->
-    <div class="flex gap-2 mb-4">
-      {
-        product.colors.map((color, index) => (
-          <button
-            class="w-6 h-6 rounded-full border-2 border-white shadow-sm hover:scale-110 transition-transform focus:outline-none ring-2 ring-transparent focus:ring-indigo-400 color-btn"
-            style={`background-color: ${color.hex}`}
-            title={color.name}
-            data-product-id={product.id}
-            data-image-url={color.imageUrl}
-            aria-label={`Seleccionar color ${color.name}`}
-          />
-        ))
-      }
-    </div>
-
-    <!-- Actions -->
-    <div class="mt-auto flex gap-2">
+    <div class="mt-3 flex items-center justify-between">
+      <div class="flex items-center gap-1.5">
+        {
+          product.colors.map((color, index) => (
+            <button
+              type="button"
+              class:list={[
+                "color-btn h-6 w-6 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(14,27,44,0.15)] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                index === 0 && "ring-2 ring-ink ring-offset-1",
+              ]}
+              style={`background-color: ${color.hex}`}
+              title={color.name}
+              data-product-id={product.id}
+              data-image-url={color.imageUrl}
+              data-tint={tint(color.hex)}
+              data-color-name={color.name}
+              aria-label={`Ver color ${color.name}`}
+            />
+          ))
+        }
+      </div>
       <button
-        class="flex-1 bg-[#187dd3]/10 hover:bg-[#187dd3] text-[#187dd3] hover:text-white border-2 border-[#187dd3] font-bold py-3 px-4 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center gap-2 view-details-btn backdrop-blur-sm"
+        type="button"
+        class="view-details-btn text-sm font-semibold text-brand transition-colors group-hover:text-brand-deep"
         data-product-id={product.id}
       >
-        <Eye size={18} />
-        Ver Detalles
+        Ver detalles <span aria-hidden="true">→</span>
       </button>
     </div>
   </div>
 </article>
 
 <script>
-  // Color Switching Logic
-  document.addEventListener("astro:page-load", () => {
-    setupProductCards();
-  });
+  function selectColor(btn: HTMLButtonElement) {
+    const { productId, imageUrl, tint, colorName } = btn.dataset;
+    const img = document.getElementById(`img-${productId}`) as HTMLImageElement | null;
+    const tile = document.getElementById(`tile-${productId}`);
+    if (img && imageUrl) {
+      img.src = imageUrl;
+      img.alt = img.alt.replace(/color .*$/, `color ${colorName}`);
+    }
+    if (tile && tint) tile.style.backgroundColor = tint;
 
-  // Also run on initial load if view transitions aren't used or just in case
-  setupProductCards();
-
-  function setupProductCards() {
-    const colorBtns = document.querySelectorAll(".color-btn");
-
-    colorBtns.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        const target = e.currentTarget as HTMLButtonElement;
-        const productId = target.dataset.productId;
-        const imageUrl = target.dataset.imageUrl;
-        const img = document.getElementById(
-          `img-${productId}`,
-        ) as HTMLImageElement;
-
-        if (img && imageUrl) {
-          // Simple fade effect could be added here, but immediate switch requested
-          img.src = imageUrl;
-        }
-      });
-
-      // Hover effect as requested
-      btn.addEventListener("mouseenter", (e) => {
-        const target = e.currentTarget as HTMLButtonElement;
-        const productId = target.dataset.productId;
-        const imageUrl = target.dataset.imageUrl;
-        const img = document.getElementById(
-          `img-${productId}`,
-        ) as HTMLImageElement;
-
-        if (img && imageUrl) {
-          img.src = imageUrl;
-        }
-      });
-    });
+    btn
+      .closest(".product-card")
+      ?.querySelectorAll(".color-btn")
+      .forEach((b) => b.classList.remove("ring-2", "ring-ink", "ring-offset-1"));
+    btn.classList.add("ring-2", "ring-ink", "ring-offset-1");
   }
+
+  document.querySelectorAll<HTMLButtonElement>(".color-btn").forEach((btn) => {
+    btn.addEventListener("mouseenter", () => selectColor(btn));
+    btn.addEventListener("click", (e) => {
+      // Elegir color no abre el detalle
+      e.stopPropagation();
+      selectColor(btn);
+    });
+  });
 </script>

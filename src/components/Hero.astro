@@ -1,101 +1,167 @@
 ---
-import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+
+interface Props {
+  count: number;
+  maxDiscount: number;
+  minPrice: number;
+}
+
+const { count, maxDiscount, minPrice } = Astro.props;
+const year = new Date().getFullYear();
+const waHref =
+  "https://wa.me/51953756113?text=Hola!%20Me%20interesa%20comprar!%20%C2%BFMe%20puede%20dar%20m%C3%A1s%20informaci%C3%B3n%3F";
 ---
 
-<section
-  class="relative min-h-screen md:h-screen flex items-center pt-28 md:pt-16 pb-8 md:pb-0 overflow-hidden"
->
-  <div class="container mx-auto px-4 relative z-10">
-    <!-- CAMBIO: Ahora es flex en lugar de grid -->
-    <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
-      <!-- Texto: ocupa menos espacio -->
-      <div
-        class="w-full md:w-[35%] space-y-4 md:space-y-6 text-center md:text-left flex-shrink-0"
+<section class="relative overflow-x-clip pt-24 md:pt-28">
+  <div
+    class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-6 lg:pb-24"
+  >
+    <!-- Texto -->
+    <div class="relative z-10 text-center lg:text-left">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-ink-soft"
       >
-        <div
-          class="inline-block px-4 py-1 bg-[#187dd3]/10 backdrop-blur-sm rounded-full border border-[#187dd3]/30 text-[#187dd3] font-semibold text-sm mb-2"
+        <span class="h-2 w-2 rounded-full bg-brand"></span>
+        Nueva colección {year}
+      </span>
+
+      <h1
+        class="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] text-ink"
+      >
+        Diversión<br />
+        sobre
+        <span class="relative inline-block text-brand">
+          ruedas
+          <svg
+            class="absolute -bottom-2 left-0 w-full text-sun md:-bottom-3"
+            viewBox="0 0 300 24"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 16C60 6 150 4 296 12"
+              stroke="currentColor"
+              stroke-width="9"
+              stroke-linecap="round"></path>
+          </svg>
+        </span>
+      </h1>
+
+      <p
+        class="mx-auto mt-7 max-w-md text-lg leading-relaxed text-ink-soft md:text-xl lg:mx-0"
+      >
+        Carritos a batería, cuatrimotos y triciclos para niños. Seguridad,
+        potencia y estilo en cada modelo.
+      </p>
+
+      <div
+        class="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
+      >
+        <a
+          href="#catalogo"
+          class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-paper transition-transform hover:-translate-y-0.5 sm:w-auto"
         >
-          ¡Nueva Colección 2026!
-        </div>
-        <h1
-          class="text-3xl md:text-6xl font-extrabold text-gray-900 leading-tight"
-        >
-          Diversión sobre <br />
+          Ver los {count} modelos
           <span
-            class="text-transparent bg-clip-text bg-gradient-to-r from-[#187dd3] to-blue-500"
-            >Ruedas</span
+            class="transition-transform group-hover:translate-x-1"
+            aria-hidden="true">→</span
           >
-        </h1>
-        <p class="text-base md:text-xl text-gray-700 max-w-lg mx-auto md:mx-0">
-          Descubre la mejor selección de carritos a batería para niños.
-          Seguridad, potencia y estilo en cada modelo.
-        </p>
-        <div
-          class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+        </a>
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-base font-semibold text-ink transition-colors hover:border-ink hover:bg-white sm:w-auto"
         >
-          <a
-            href="#catalogo"
-            class="group bg-[#187dd3] hover:bg-[#1567b3] text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-2"
+          <WhatsAppIcon class="h-5 w-5 text-whatsapp" />
+          Pedir por WhatsApp
+        </a>
+      </div>
+
+      <dl
+        class="mx-auto mt-12 grid max-w-md grid-cols-3 divide-x divide-line border-t border-line pt-6 lg:mx-0"
+      >
+        <div class="px-2 first:pl-0">
+          <dt class="text-xs tracking-wide text-ink-soft uppercase">Modelos</dt>
+          <dd class="font-display text-3xl font-bold">{count}</dd>
+        </div>
+        <div class="px-4">
+          <dt class="text-xs tracking-wide text-ink-soft uppercase">Hasta</dt>
+          <dd class="font-display text-3xl font-bold">-{maxDiscount}%</dd>
+        </div>
+        <div class="px-4">
+          <dt class="text-xs tracking-wide text-ink-soft uppercase">Desde</dt>
+          <dd class="font-display text-3xl font-bold">S/{minPrice}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Escaparate -->
+    <div class="relative">
+      <div class="relative aspect-[5/4] lg:aspect-[6/5]">
+        <!-- Fondo del panel (solo el fondo se recorta; los carritos se salen) -->
+        <div class="absolute inset-0 overflow-hidden rounded-[2.5rem] bg-brand">
+          <svg
+            class="absolute inset-0 h-full w-full text-white/10"
+            viewBox="0 0 600 500"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
           >
-            Ver los 16 Modelos
-            <ArrowRight
-              className="w-5 h-5 group-hover:translate-x-1 transition-transform"
-            />
-          </a>
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="300" cy="430" rx="520" ry="150"></ellipse>
+              <ellipse cx="300" cy="430" rx="420" ry="110"></ellipse>
+              <ellipse cx="300" cy="430" rx="320" ry="72"></ellipse>
+            </g>
+          </svg>
+          <div
+            class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-deep/70 to-transparent"
+          >
+          </div>
+        </div>
+
+        <!-- Carritos: rise anima la entrada en el contenedor; el hover va en la imagen -->
+        <div
+          class="hero-car rise absolute bottom-[22%] left-[-10%] z-10 w-[64%] hover:z-30 md:left-[-16%]"
+          style="animation-delay: 0.15s"
+        >
+          <img
+            src="/images/rosa.webp"
+            alt="Cuatrimoto rosada"
+            class="w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:-rotate-3 hover:scale-110"
+          />
+        </div>
+        <div
+          class="hero-car rise absolute right-[-10%] bottom-[24%] z-10 w-[64%] hover:z-30 md:right-[-16%]"
+          style="animation-delay: 0.3s"
+        >
+          <img
+            src="/images/azul.webp"
+            alt="UTV azul"
+            class="w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:rotate-3 hover:scale-110"
+          />
+        </div>
+        <div class="hero-car rise absolute bottom-[-6%] left-[7%] z-20 w-[86%] hover:z-30">
+          <img
+            src="/images/verde.webp"
+            alt="Raptor X1 verde camuflado"
+            class="w-full drop-shadow-[0_40px_35px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:-translate-y-4 hover:scale-110"
+          />
         </div>
       </div>
 
-      <!-- Carritos: Vertical en móvil, horizontal en desktop -->
+      <!-- Sticker de descuento -->
       <div
-        class="relative w-full md:w-[65%] flex flex-col md:flex-row items-center justify-center md:ml-20 gap-3 md:gap-0 md:h-[650px]"
+        class="absolute -top-4 right-4 z-40 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-sun text-center text-ink shadow-lg md:-top-6 md:right-8 md:h-32 md:w-32"
       >
-        <!-- Car 1: Verde (Primero en móvil, centro en desktop) -->
-        <div
-          class="group relative md:absolute w-[70%] md:w-[86%] md:left-1/2 md:-translate-x-1/2 md:top-1/2 md:-translate-y-1/2 z-20 hover:z-30 transition-all duration-500"
-        >
-          <div
-            class="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#187dd3]/30 to-transparent rounded-full blur-3xl transform group-hover:scale-110 transition-transform duration-700"
-          >
+        <div class="leading-none">
+          <div class="text-[10px] font-semibold tracking-widest uppercase md:text-xs">
+            Hasta
           </div>
-          <div
-            class="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-[#187dd3]/30 to-transparent rounded-full blur-3xl transform group-hover:scale-110 transition-transform duration-700"
-          >
+          <div class="font-display text-3xl font-extrabold md:text-5xl">
+            -{maxDiscount}%
           </div>
-          <img
-            src="/images/verde.webp"
-            alt="Raptor X1"
-            class="relative z-10 w-full h-auto drop-shadow-2xl transform group-hover:scale-110 transition-all duration-500"
-          />
-        </div>
-
-        <!-- Car 2: Rosa (Segundo en móvil, izquierda en desktop) -->
-        <div
-          class="group relative md:absolute w-[70%] md:w-[67%] md:left-[-18%] md:top-1/2 md:-translate-y-1/2 z-10 hover:z-30 transition-all duration-500"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-l from-transparent to-[#187dd3]/20 rounded-full blur-3xl transform group-hover:scale-110 transition-transform duration-700"
-          >
-          </div>
-          <img
-            src="/images/rosa.webp"
-            alt="Urban Cruiser"
-            class="relative z-10 w-full h-auto drop-shadow-2xl transform group-hover:-rotate-3 group-hover:scale-110 transition-all duration-500"
-          />
-        </div>
-
-        <!-- Car 3: Azul (Tercero en móvil, derecha en desktop) -->
-        <div
-          class="group relative md:absolute w-[70%] md:w-[67%] md:right-[-18%] md:top-1/2 md:-translate-y-1/2 z-10 hover:z-30 transition-all duration-500"
-        >
-          <div
-            class="absolute inset-0 bg-gradient-to-r from-transparent to-[#187dd3]/20 rounded-full blur-3xl transform group-hover:scale-110 transition-transform duration-700"
-          >
-          </div>
-          <img
-            src="/images/azul.webp"
-            alt="Speedster S"
-            class="relative z-10 w-full h-auto drop-shadow-2xl transform group-hover:rotate-3 group-hover:scale-110 transition-all duration-500"
-          />
         </div>
       </div>
     </div>

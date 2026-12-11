@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ProductModal from "../components/ProductModal.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
 import { getCollection } from "astro:content";
 
 // Get products from Content Collections
@@ -29,48 +30,155 @@ const products = productEntries
 		})),
 	}))
 	.sort((a: any, b: any) => parseInt(a.id) - parseInt(b.id));
+
+const maxDiscount = Math.max(
+	...products.map((p: any) =>
+		Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100),
+	),
+);
+const minPrice = Math.min(...products.map((p: any) => p.price));
+
+const ticker = [
+	"Batería 12V",
+	"Control remoto 2.4G",
+	"Luces y música",
+	"Bluetooth",
+	"Ruedas con suspensión",
+	"Velocidad alta y baja",
+	"Conexión USB y MP3",
+	"Asiento de cuero",
+];
+
+const steps = [
+	{
+		n: "01",
+		title: "Elige tu modelo",
+		text: "Revisa el catálogo, compara colores y características.",
+	},
+	{
+		n: "02",
+		title: "Escríbenos por WhatsApp",
+		text: "Te confirmamos stock, precio final y resolvemos tus dudas.",
+	},
+	{
+		n: "03",
+		title: "Coordinamos la entrega",
+		text: "Acordamos contigo el pago y la entrega de tu carrito.",
+	},
+];
+
+const waHref =
+	"https://wa.me/51953756113?text=Hola!%20Me%20interesa%20comprar!%20%C2%BFMe%20puede%20dar%20m%C3%A1s%20informaci%C3%B3n%3F";
 ---
 
-<Layout title="Express Aires del Sur | Colección">
+<Layout title="Express Aires del Sur | Carritos a batería para niños">
 	<Header />
 
 	<main>
-		<Hero />
+		<Hero count={products.length} maxDiscount={maxDiscount} minPrice={minPrice} />
 
-		<section id="catalogo" class="py-20 relative z-10 scroll-mt-24">
-			<div class="container mx-auto px-4">
-				<div class="text-center mb-16">
-					<h2
-						class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4"
-					>
-						Nuestra Colección
-					</h2>
-					<p class="text-xl text-gray-600 max-w-2xl mx-auto">
-						Explora los modelos más exclusivos y divertidos. Calidad
-						garantizada por Express Aires del Sur.
+		<!-- Cinta de características -->
+		<div class="overflow-hidden border-y border-ink bg-ink py-4 text-paper" aria-hidden="true">
+			<div class="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-lg font-semibold md:text-xl">
+				{
+					[...ticker, ...ticker].map((t) => (
+						<span class="flex items-center gap-10">
+							{t}
+							<span class="text-sun">✦</span>
+						</span>
+					))
+				}
+			</div>
+		</div>
+
+		<!-- Catálogo -->
+		<section id="catalogo" class="scroll-mt-20 py-20 md:py-28">
+			<div class="mx-auto max-w-7xl px-5 md:px-8">
+				<div class="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
+					<div>
+						<p class="text-sm font-semibold tracking-widest text-brand uppercase">
+							Catálogo
+						</p>
+						<h2 class="mt-2 font-display text-5xl leading-none font-extrabold tracking-tight md:text-6xl">
+							Nuestra colección
+						</h2>
+					</div>
+					<p class="max-w-sm text-lg text-ink-soft">
+						Elige un color para verlo y toca cualquier modelo para ver todos
+						sus detalles.
 					</p>
 				</div>
 
-				<div
-					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-				>
+				<div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+					{products.map((product: any) => <ProductCard product={product} />)}
+				</div>
+			</div>
+		</section>
+
+		<!-- Cómo comprar -->
+		<section id="como-comprar" class="scroll-mt-20 border-t border-line bg-paper-2 py-20 md:py-28">
+			<div class="mx-auto max-w-7xl px-5 md:px-8">
+				<p class="text-sm font-semibold tracking-widest text-brand uppercase">
+					Cómo comprar
+				</p>
+				<h2 class="mt-2 max-w-xl font-display text-5xl leading-none font-extrabold tracking-tight md:text-6xl">
+					Tres pasos y a rodar
+				</h2>
+
+				<ol class="mt-14 grid gap-6 md:grid-cols-3">
 					{
-						products.map((product: any) => (
-							<ProductCard product={product} />
+						steps.map((s) => (
+							<li class="reveal rounded-[1.75rem] border border-line bg-paper p-8">
+								<span class="font-display text-6xl font-extrabold text-brand/25">
+									{s.n}
+								</span>
+								<h3 class="mt-6 font-display text-2xl font-bold">{s.title}</h3>
+								<p class="mt-2 text-ink-soft">{s.text}</p>
+							</li>
 						))
 					}
+				</ol>
+			</div>
+		</section>
+
+		<!-- Llamada final -->
+		<section id="contacto" class="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
+			<div class="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-ink px-8 py-16 text-center text-paper md:py-24">
+				<img
+					src="/images/azul.webp"
+					alt=""
+					class="pointer-events-none absolute -right-24 -bottom-10 hidden w-[420px] opacity-90 md:block"
+				/>
+				<img
+					src="/images/rosa.webp"
+					alt=""
+					class="pointer-events-none absolute -bottom-10 -left-24 hidden w-[380px] opacity-90 md:block"
+				/>
+				<div class="relative">
+					<h2 class="mx-auto max-w-2xl font-display text-5xl leading-none font-extrabold tracking-tight md:text-7xl">
+						¿Cuál se lleva <span class="text-sun">tu peque</span>?
+					</h2>
+					<p class="mx-auto mt-6 max-w-md text-lg text-paper/70">
+						Escríbenos y te ayudamos a elegir el modelo ideal según su edad.
+					</p>
+					<a
+						href={waHref}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-10 inline-flex items-center gap-3 rounded-full bg-whatsapp px-8 py-4 text-lg font-semibold text-ink transition-transform hover:-translate-y-0.5"
+					>
+						<WhatsAppIcon class="h-6 w-6" />
+						Hablar por WhatsApp
+					</a>
 				</div>
 			</div>
 		</section>
 	</main>
 
-	<footer
-		class="bg-white/10 backdrop-blur-md border-t border-white/20 py-12 mt-20"
-	>
-		<div class="container mx-auto px-4 text-center">
-			<p class="text-gray-600 font-medium">
-				© {new Date().getFullYear()} Express Aires del Sur. Todos los derechos reservados.
-			</p>
+	<footer class="border-t border-line">
+		<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-ink-soft md:flex-row md:px-8">
+			<img src="/images/logo.webp" alt="Express Importadora ADS" class="h-10 w-auto" />
+			<p>© {new Date().getFullYear()} Express Aires del Sur. Todos los derechos reservados.</p>
 		</div>
 	</footer>
 
