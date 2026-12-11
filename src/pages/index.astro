@@ -5,6 +5,7 @@ import Hero from "../components/Hero.astro";
 import ProductCard from "../components/ProductCard.astro";
 import ProductModal from "../components/ProductModal.astro";
 import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import Shape from "../components/Shape.astro";
 import { getCollection } from "astro:content";
 
 // Get products from Content Collections
@@ -51,17 +52,23 @@ const ticker = [
 
 const steps = [
 	{
-		n: "01",
+		n: "1",
+		shape: "circle",
+		fill: "var(--color-bubble)",
 		title: "Elige tu modelo",
 		text: "Revisa el catálogo, compara colores y características.",
 	},
 	{
-		n: "02",
+		n: "2",
+		shape: "triangle",
+		fill: "var(--color-teal)",
 		title: "Escríbenos por WhatsApp",
 		text: "Te confirmamos stock, precio final y resolvemos tus dudas.",
 	},
 	{
-		n: "03",
+		n: "3",
+		shape: "square",
+		fill: "var(--color-grape)",
 		title: "Coordinamos la entrega",
 		text: "Acordamos contigo el pago y la entrega de tu carrito.",
 	},
@@ -77,63 +84,74 @@ const waHref =
 	<main>
 		<Hero count={products.length} maxDiscount={maxDiscount} minPrice={minPrice} />
 
-		<!-- Cinta de características -->
-		<div class="overflow-hidden border-y border-ink bg-ink py-4 text-paper" aria-hidden="true">
-			<div class="marquee-track flex w-max gap-10 whitespace-nowrap font-display text-lg font-semibold md:text-xl">
-				{
-					[...ticker, ...ticker].map((t) => (
-						<span class="flex items-center gap-10">
-							{t}
-							<span class="text-sun">✦</span>
-						</span>
-					))
-				}
+		<!-- Cinta de características con bordes en zigzag -->
+		<div class="relative" aria-hidden="true">
+			<div class="h-3 w-full" style="background: conic-gradient(from 135deg at 50% 0, var(--color-grape) 90deg, transparent 0) 0 0 / 24px 12px repeat-x;"></div>
+			<div class="overflow-hidden bg-grape py-4 text-lemon">
+				<div class="marquee-track flex w-max items-center gap-8 whitespace-nowrap font-display text-xl md:text-2xl">
+					{
+						[...ticker, ...ticker].map((t, i) => (
+							<span class="flex items-center gap-8">
+								{t}
+								<Shape
+									kind={(["circle", "triangle", "bolt", "half"] as const)[i % 4]}
+									fill={["var(--color-bubble)", "var(--color-teal)", "var(--color-lemon)", "var(--color-sky)"][i % 4]}
+									class="h-7 w-7"
+								/>
+							</span>
+						))
+					}
+				</div>
 			</div>
+			<div class="h-3 w-full" style="background: conic-gradient(from -45deg at 50% 100%, var(--color-grape) 90deg, transparent 0) 0 0 / 24px 12px repeat-x;"></div>
 		</div>
 
 		<!-- Catálogo -->
-		<section id="catalogo" class="scroll-mt-20 py-20 md:py-28">
+		<section id="catalogo" class="relative scroll-mt-24 py-20 md:py-28">
 			<div class="mx-auto max-w-7xl px-5 md:px-8">
-				<div class="mb-12 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end">
-					<div>
-						<p class="text-sm font-semibold tracking-widest text-brand uppercase">
-							Catálogo
-						</p>
-						<h2 class="mt-2 font-display text-5xl leading-none font-extrabold tracking-tight md:text-6xl">
-							Nuestra colección
-						</h2>
-					</div>
+				<div class="relative mb-14 flex flex-col justify-between gap-5 md:mb-16 md:flex-row md:items-end">
+					<h2 class="stamp font-display text-[clamp(2.4rem,5vw,4rem)] leading-none" style="--stamp-a: var(--color-lemon); --stamp-b: var(--color-sky)">
+						Nuestra colección
+					</h2>
 					<p class="max-w-sm text-lg text-ink-soft">
-						Elige un color para verlo y toca cualquier modelo para ver todos
-						sus detalles.
+						Pasa por los colores para verlos y toca un modelo para ver fotos y
+						características.
 					</p>
 				</div>
 
-				<div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-					{products.map((product: any) => <ProductCard product={product} />)}
+				<div class="grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+					{products.map((product: any, i: number) => <ProductCard product={product} index={i} />)}
 				</div>
 			</div>
 		</section>
 
 		<!-- Cómo comprar -->
-		<section id="como-comprar" class="scroll-mt-20 border-t border-line bg-paper-2 py-20 md:py-28">
-			<div class="mx-auto max-w-7xl px-5 md:px-8">
-				<p class="text-sm font-semibold tracking-widest text-brand uppercase">
-					Cómo comprar
-				</p>
-				<h2 class="mt-2 max-w-xl font-display text-5xl leading-none font-extrabold tracking-tight md:text-6xl">
-					Tres pasos y a rodar
+		<section id="como-comprar" class="relative scroll-mt-24 overflow-hidden border-y-[3px] border-ink bg-lemon py-20 md:py-28">
+			<div class="pat-squiggle absolute inset-0 opacity-15"></div>
+			<Shape kind="ring" fill="var(--color-bubble)" class="absolute -top-16 -right-16 h-56 w-56 opacity-80" />
+			<Shape kind="zigzag" fill="var(--color-grape)" class="absolute bottom-10 -left-6 h-16 w-40" />
+
+			<div class="relative mx-auto max-w-7xl px-5 md:px-8">
+				<h2 class="stamp max-w-2xl font-display text-[clamp(2.4rem,5vw,4rem)] leading-none" style="--stamp-a: var(--color-white, #fff); --stamp-b: var(--color-bubble)">
+					Comprar es así de fácil
 				</h2>
 
-				<ol class="mt-14 grid gap-6 md:grid-cols-3">
+				<ol class="mt-14 grid gap-8 md:grid-cols-3">
 					{
-						steps.map((s) => (
-							<li class="reveal rounded-[1.75rem] border border-line bg-paper p-8">
-								<span class="font-display text-6xl font-extrabold text-brand/25">
-									{s.n}
-								</span>
-								<h3 class="mt-6 font-display text-2xl font-bold">{s.title}</h3>
-								<p class="mt-2 text-ink-soft">{s.text}</p>
+						steps.map((s, i) => (
+							<li
+								class:list={[
+									"frame relative rounded-[1.4rem] bg-white p-7 pt-9",
+									i === 1 ? "md:translate-y-6" : "",
+								]}
+								style={`--shadow: ${s.fill}`}
+							>
+								<div class="relative grid h-20 w-20 place-items-center">
+									<Shape kind={s.shape as any} fill={s.fill} class="absolute inset-0 h-full w-full" />
+									<span class:list={["relative font-display text-3xl text-white", s.shape === "triangle" && "mt-5"]} style="text-shadow: 2px 2px 0 var(--color-ink)">{s.n}</span>
+								</div>
+								<h3 class="mt-5 font-display text-2xl leading-tight">{s.title}</h3>
+								<p class="mt-2 text-lg text-ink-soft">{s.text}</p>
 							</li>
 						))
 					}
@@ -142,30 +160,28 @@ const waHref =
 		</section>
 
 		<!-- Llamada final -->
-		<section id="contacto" class="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
-			<div class="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-ink px-8 py-16 text-center text-paper md:py-24">
-				<img
-					src="/images/azul.webp"
-					alt=""
-					class="pointer-events-none absolute -right-24 -bottom-10 hidden w-[420px] opacity-90 md:block"
-				/>
-				<img
-					src="/images/rosa.webp"
-					alt=""
-					class="pointer-events-none absolute -bottom-10 -left-24 hidden w-[380px] opacity-90 md:block"
-				/>
+		<section id="contacto" class="scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
+			<div class="frame relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-bubble px-6 py-16 text-center md:py-24" style="--shadow: var(--color-teal)">
+				<div class="pat-dots absolute inset-y-0 left-0 w-1/4 opacity-30" style="--pc: var(--color-white, #fff)"></div>
+				<div class="pat-checker absolute top-0 right-0 h-32 w-32 opacity-25" style="--pc: var(--color-ink)"></div>
+				<Shape kind="circle" fill="var(--color-lemon)" class="bob absolute top-8 left-[12%] hidden h-16 w-16 md:block" />
+				<Shape kind="triangle" fill="var(--color-teal)" class="bob absolute top-14 right-[14%] hidden h-14 w-14 md:block" style="--r: -10deg" />
+				<img src="/images/azul.webp" alt="" class="pointer-events-none absolute -right-20 -bottom-8 hidden w-[360px] lg:block" />
+				<img src="/images/rosa.webp" alt="" class="pointer-events-none absolute -bottom-8 -left-20 hidden w-[330px] lg:block" />
+
 				<div class="relative">
-					<h2 class="mx-auto max-w-2xl font-display text-5xl leading-none font-extrabold tracking-tight md:text-7xl">
-						¿Cuál se lleva <span class="text-sun">tu peque</span>?
+					<h2 class="stamp mx-auto max-w-2xl font-display text-[clamp(2.4rem,5.5vw,4.5rem)] leading-[1.02] text-white" style="--stamp-a: var(--color-ink); --stamp-b: var(--color-lemon)">
+						¿Cuál se lleva tu peque?
 					</h2>
-					<p class="mx-auto mt-6 max-w-md text-lg text-paper/70">
+					<p class="mx-auto mt-6 max-w-md text-lg font-medium text-white">
 						Escríbenos y te ayudamos a elegir el modelo ideal según su edad.
 					</p>
 					<a
 						href={waHref}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="mt-10 inline-flex items-center gap-3 rounded-full bg-whatsapp px-8 py-4 text-lg font-semibold text-ink transition-transform hover:-translate-y-0.5"
+						class="btn mt-10 inline-flex items-center gap-3 rounded-xl bg-whatsapp px-8 py-4 text-lg font-bold text-ink"
+						style="--shadow: var(--color-ink)"
 					>
 						<WhatsAppIcon class="h-6 w-6" />
 						Hablar por WhatsApp
@@ -175,10 +191,13 @@ const waHref =
 		</section>
 	</main>
 
-	<footer class="border-t border-line">
-		<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-ink-soft md:flex-row md:px-8">
-			<img src="/images/logo.webp" alt="Express Importadora ADS" class="h-10 w-auto" />
-			<p>© {new Date().getFullYear()} Express Aires del Sur. Todos los derechos reservados.</p>
+	<footer class="bg-ink text-white">
+		<div class="h-2" style="background-image: linear-gradient(90deg, var(--color-bubble) 0 20%, var(--color-teal) 20% 40%, var(--color-lemon) 40% 60%, var(--color-grape) 60% 80%, var(--color-sky) 80%);"></div>
+		<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-10 text-sm md:flex-row md:px-8">
+			<span class="rounded-xl bg-white px-3 py-1.5">
+				<img src="/images/logo.webp" alt="Express Importadora ADS" class="h-9 w-auto" />
+			</span>
+			<p class="text-white/80">© {new Date().getFullYear()} Express Aires del Sur. Todos los derechos reservados.</p>
 		</div>
 	</footer>
 

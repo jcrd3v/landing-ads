@@ -13,19 +13,19 @@ const { products = [] } = Astro.props;
   class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm bg-transparent p-0 w-full max-w-5xl rounded-[2rem] shadow-2xl m-auto"
 >
   <div
-    class="bg-paper rounded-[2rem] overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh] text-ink"
+    class="frame bg-white rounded-[1.75rem] overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh] text-ink" style="--shadow: var(--color-bubble)"
   >
     <!-- Close Button -->
     <button
       id="close-modal"
-      class="absolute top-4 right-4 z-50 bg-white hover:bg-ink hover:text-paper p-2 rounded-full shadow transition-colors" aria-label="Cerrar"
+      class="absolute top-4 right-4 z-50 bg-lemon border-2 border-ink hover:bg-ink hover:text-white p-2 rounded-full transition-colors" aria-label="Cerrar"
     >
       <X size={24} />
     </button>
 
     <!-- Gallery Section -->
     <div
-      id="modal-gallery-pane" class="w-full md:w-1/2 p-6 flex flex-col gap-4 transition-[background-color] duration-500"
+      id="modal-gallery-pane" class="w-full md:w-1/2 p-6 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink flex flex-col gap-4 transition-[background-color] duration-500"
     >
       <div
         class="aspect-[4/3] flex-shrink-0"
@@ -34,7 +34,7 @@ const { products = [] } = Astro.props;
           id="modal-main-image"
           src=""
           alt="Producto"
-          class="w-full h-full object-contain drop-shadow-[0_25px_25px_rgba(14,27,44,0.25)]"
+          class="w-full h-full object-contain mix-blend-multiply"
         />
       </div>
       <div
@@ -49,17 +49,17 @@ const { products = [] } = Astro.props;
     <div
       class="w-full md:w-1/2 p-8 pb-24 md:pb-8 flex flex-col overflow-y-auto relative"
     >
-      <h2 id="modal-title" class="font-display text-4xl font-extrabold tracking-tight mb-2 pr-10">
+      <h2 id="modal-title" class="stamp font-display text-4xl leading-tight mb-3 pr-12" style="--stamp-a: var(--color-lemon); --stamp-b: var(--color-teal)">
         Nombre Modelo
       </h2>
 
       <div class="flex items-baseline gap-3 mb-4">
-        <span id="modal-price" class="font-display text-3xl font-bold text-ink"
+        <span id="modal-price" class="text-3xl font-extrabold text-ink"
           >S/ 000</span
         >
         <span
           id="modal-old-price"
-          class="text-lg text-ink-soft line-through hidden">S/ 000</span
+          class="text-lg text-ink-soft line-through decoration-bubble decoration-2 hidden">S/ 000</span
         >
       </div>
 
@@ -90,13 +90,13 @@ const { products = [] } = Astro.props;
 
       <!-- WhatsApp Button - Fixed on Mobile, Normal on Desktop -->
       <div
-        class="fixed md:static bottom-0 left-0 right-0 p-4 md:p-0 md:mt-auto md:pt-4 md:border-t md:border-line bg-paper md:bg-transparent border-t border-line z-50"
+        class="fixed md:static bottom-0 left-0 right-0 p-4 md:p-0 md:mt-auto md:pt-4 md:border-t-2 md:border-dashed md:border-ink/20 bg-white md:bg-transparent border-t-2 border-ink z-50"
       >
         <a
           id="modal-whatsapp-btn"
           href="#"
           target="_blank"
-          class="w-full bg-whatsapp hover:brightness-95 text-ink py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3"
+          class="btn w-full bg-whatsapp text-ink py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3"
         >
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -164,10 +164,10 @@ const { products = [] } = Astro.props;
 
     // Update Content
     title.textContent = product.modelName;
-    price.textContent = `S/ ${product.price}`;
+    price.textContent = `S/ ${product.price.toLocaleString("es-PE")}`;
 
     if (product.oldPrice > product.price) {
-      oldPrice.textContent = `S/ ${product.oldPrice}`;
+      oldPrice.textContent = `S/ ${product.oldPrice.toLocaleString("es-PE")}`;
       oldPrice.classList.remove("hidden");
     } else {
       oldPrice.classList.add("hidden");
@@ -180,7 +180,7 @@ const { products = [] } = Astro.props;
       .map(
         (feature) => `
       <li class="flex items-start gap-2 text-sm text-ink-soft">
-        <svg class="w-5 h-5 shrink-0 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <svg class="w-5 h-5 shrink-0 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
         ${feature}
       </li>
     `,
@@ -203,7 +203,7 @@ const { products = [] } = Astro.props;
       .map(
         (color) => `
       <button 
-        class="w-8 h-8 rounded-full border-2 ${selectedColor.name === color.name ? "border-white ring-2 ring-ink" : "border-white ring-1 ring-ink/15"} shadow-sm transition-transform hover:scale-110"
+        class="w-8 h-8 rounded-full border-2 ${selectedColor.name === color.name ? "border-ink ring-2 ring-offset-2 ring-ink" : "border-ink"} shadow-sm transition-transform hover:scale-110"
         style="background-color: ${color.hex}" aria-label="${color.name}" title="${color.name}"
         onclick="selectColor('${color.name}')"
       ></button>
@@ -226,7 +226,8 @@ const { products = [] } = Astro.props;
   function updateGallery() {
     // Main image is the selected color image
     mainImage.src = selectedColor.imageUrl;
-    galleryPane.style.backgroundColor = `color-mix(in srgb, ${selectedColor.hex} 16%, #ffffff)`;
+    const softs = ["var(--color-teal-soft)", "var(--color-bubble-soft)", "var(--color-lemon-soft)", "var(--color-sky-soft)", "var(--color-grape-soft)"];
+    galleryPane.style.backgroundColor = softs[products.indexOf(currentProduct) % softs.length];
 
     // Thumbnails: Color images + Gallery images
     // We'll show the current color image first, then gallery
@@ -236,10 +237,10 @@ const { products = [] } = Astro.props;
       .map(
         (img, index) => `
       <button 
-        class="aspect-square rounded-lg overflow-hidden border-2 bg-white/60 ${index === 0 ? "border-ink" : "border-transparent"} hover:border-brand transition-all w-20 md:w-auto flex-shrink-0"
+        class="aspect-square rounded-xl overflow-hidden border-[2.5px] bg-white/70 ${index === 0 ? "border-ink" : "border-transparent"} hover:border-bubble transition-all w-20 md:w-auto flex-shrink-0"
         onclick="document.getElementById('modal-main-image').src = '${img}'"
       >
-        <img src="${img}" alt="" class="w-full h-full object-contain p-1" />
+        <img src="${img}" alt="" class="w-full h-full object-contain p-1 mix-blend-multiply" />
       </button>
     `,
       )

@@ -1,17 +1,27 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Memphis 80s — Express Aires del Sur
+   Paleta tomada de los collages Memphis: chicle, turquesa,
+   limón, uva y celeste sobre blanco, con marino en vez de negro.
+   ============================================================ */
+
 @theme {
-  --font-display: "Bricolage Grotesque Variable", "Outfit", system-ui, sans-serif;
+  --font-display: "Fredoka Variable", "Fredoka", system-ui, sans-serif;
   --font-sans: "Outfit", system-ui, sans-serif;
 
-  --color-paper: #f5f2ea;
-  --color-paper-2: #ece7db;
-  --color-ink: #0e1b2c;
-  --color-ink-soft: #4a5566;
-  --color-line: #ddd6c6;
-  --color-brand: #187dd3;
-  --color-brand-deep: #0f5fa8;
-  --color-sun: #ffc83d;
+  --color-ink: #262451;
+  --color-ink-soft: #55537a;
+  --color-bubble: #f0619a;
+  --color-bubble-soft: #fcd9e7;
+  --color-teal: #36bfae;
+  --color-teal-soft: #cdf0eb;
+  --color-lemon: #ffd43b;
+  --color-lemon-soft: #fff3c4;
+  --color-grape: #6a4ba6;
+  --color-grape-soft: #e4dcf3;
+  --color-sky: #3aa6e6;
+  --color-sky-soft: #d4ecfa;
   --color-whatsapp: #25d366;
 }
 
@@ -20,50 +30,141 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-white font-sans text-ink antialiased;
   }
   ::selection {
-    background: var(--color-sun);
+    background: var(--color-lemon);
     color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-grape);
+    outline-offset: 3px;
   }
 }
 
-/* Cinta de características que se desplaza */
+/* ---------- Tipografía ---------- */
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Sello desalineado */
+.stamp {
+  text-shadow:
+    0.045em 0.045em 0 var(--stamp-a, var(--color-bubble)),
+    0.09em 0.09em 0 var(--stamp-b, var(--color-teal));
+}
+.stamp-sm {
+  text-shadow: 0.05em 0.05em 0 var(--stamp-a, var(--color-lemon));
+}
+
+/* ---------- Bloques con borde y sombra dura ---------- */
+.frame {
+  border: 3px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--shadow, var(--color-ink));
+}
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: 3px solid var(--color-ink);
+  box-shadow: 5px 5px 0 var(--shadow, var(--color-ink));
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--shadow, var(--color-ink));
+}
+.btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--shadow, var(--color-ink));
+}
+
+/* ---------- Patrones Memphis ---------- */
+.pat-dots {
+  background-image: radial-gradient(var(--pc, var(--color-ink)) 22%, transparent 24%);
+  background-size: 14px 14px;
+}
+.pat-checker {
+  background-image: conic-gradient(
+    var(--pc, var(--color-ink)) 25%,
+    transparent 0 50%,
+    var(--pc, var(--color-ink)) 0 75%,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+.pat-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--pc, var(--color-ink)) 0 3px,
+    transparent 3px 11px
+  );
+}
+.pat-hstripes {
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--pc, var(--color-ink)) 0 3px,
+    transparent 3px 10px
+  );
+}
+.pat-grid {
+  background-image:
+    linear-gradient(var(--pc, var(--color-ink)) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--pc, var(--color-ink)) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+/* Confeti de garabatos: el patrón Memphis por excelencia */
+.pat-squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23262451' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 10c3-4 6 4 9 0s6 4 9 0'/%3E%3Cpath d='M38 40c3-4 6 4 9 0s6 4 9 0'/%3E%3Cpath d='M40 12l4 5'/%3E%3Cpath d='M12 44l-3 5'/%3E%3Ccircle cx='30' cy='26' r='1.6' fill='%23262451'/%3E%3Ccircle cx='52' cy='54' r='1.6' fill='%23262451'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ---------- Movimiento ---------- */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
 .marquee-track {
-  animation: marquee 40s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
-/* Entrada suave de los carritos del hero */
-@keyframes rise {
+/* Entrada del hero: las baldosas aparecen y luego llegan los carritos */
+@keyframes tile-pop {
   from {
     opacity: 0;
-    transform: translateY(40px) scale(0.96);
+    transform: scale(0.6) rotate(-8deg);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-.rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+.tile-pop {
+  animation: tile-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-
-/* Aparición al hacer scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+@keyframes drive-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, -60px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.drive-in {
+  animation: drive-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+.bob {
+  animation: bob 5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,12 +172,14 @@
     scroll-behavior: auto;
   }
   .marquee-track,
-  .rise {
+  .tile-pop,
+  .drive-in,
+  .bob {
     animation: none;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .btn,
+  .btn:hover,
+  .btn:active {
     transition: none;
   }
 }

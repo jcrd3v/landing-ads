@@ -5,50 +5,54 @@ const waHref =
   "https://wa.me/51953756113?text=Hola!%20Me%20interesa%20comprar!%20%C2%BFMe%20puede%20dar%20m%C3%A1s%20informaci%C3%B3n%3F";
 ---
 
-<header
-  id="site-header"
-  class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300"
->
-  <div
-    class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8"
-  >
-    <a href="#" class="shrink-0" aria-label="Express Aires del Sur, inicio">
-      <img
-        src="/images/logo.webp"
-        alt="Express Importadora ADS"
-        class="h-11 w-auto md:h-14"
-      />
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8">
+    <a
+      href="#"
+      class="shrink-0 rounded-2xl bg-white px-2 py-1"
+      aria-label="Express Aires del Sur, inicio"
+    >
+      <img src="/images/logo.webp" alt="Express Importadora ADS" class="h-10 w-auto md:h-12" />
     </a>
 
-    <nav
-      class="hidden items-center gap-8 text-[15px] font-medium text-ink-soft md:flex"
-    >
-      <a href="#catalogo" class="transition-colors hover:text-ink">Catálogo</a>
-      <a href="#como-comprar" class="transition-colors hover:text-ink"
-        >Cómo comprar</a
+    <nav class="hidden items-center gap-2 font-semibold md:flex">
+      <a
+        href="#catalogo"
+        class="rounded-full px-4 py-2 transition-colors hover:bg-teal-soft">Catálogo</a
       >
-      <a href="#contacto" class="transition-colors hover:text-ink">Contacto</a>
+      <a
+        href="#como-comprar"
+        class="rounded-full px-4 py-2 transition-colors hover:bg-bubble-soft">Cómo comprar</a
+      >
+      <a
+        href="#contacto"
+        class="rounded-full px-4 py-2 transition-colors hover:bg-lemon-soft">Contacto</a
+      >
     </nav>
 
     <a
       href={waHref}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5 md:px-5"
+      class="btn inline-flex items-center gap-2 rounded-xl bg-whatsapp px-4 py-2 font-bold text-ink"
+      style="--shadow: var(--color-ink)"
     >
-      <WhatsAppIcon class="h-4 w-4 text-whatsapp" />
+      <WhatsAppIcon class="h-5 w-5" />
       <span class="hidden sm:inline">Escríbenos</span>
     </a>
   </div>
+  <!-- Barra de color que aparece al bajar -->
+  <div id="header-stripe" class="h-[5px] opacity-0 transition-opacity duration-300" style="background-image: linear-gradient(90deg, var(--color-bubble) 0 20%, var(--color-teal) 20% 40%, var(--color-lemon) 40% 60%, var(--color-grape) 60% 80%, var(--color-sky) 80%);"></div>
 </header>
 
 <script>
   const header = document.getElementById("site-header");
+  const stripe = document.getElementById("header-stripe");
   const onScroll = () => {
     const scrolled = window.scrollY > 12;
-    header?.classList.toggle("bg-paper/90", scrolled);
-    header?.classList.toggle("backdrop-blur-md", scrolled);
-    header?.classList.toggle("shadow-[0_1px_0_var(--color-line)]", scrolled);
+    header?.classList.toggle("bg-white/95", scrolled);
+    header?.classList.toggle("backdrop-blur", scrolled);
+    stripe?.classList.toggle("opacity-0", !scrolled);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

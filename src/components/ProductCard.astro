@@ -3,115 +3,143 @@ import type { Product } from "../data/products";
 
 interface Props {
   product: Product;
+  index?: number;
 }
 
-const { product } = Astro.props;
+const { product, index = 0 } = Astro.props;
 const discount =
   product.oldPrice > product.price
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : 0;
 const fmt = (n: number) => n.toLocaleString("es-PE");
-const tint = (hex: string) => `color-mix(in srgb, ${hex} 16%, #ffffff)`;
 const first = product.colors[0];
+
+// Cada tarjeta toma un color y un adorno Memphis distinto, rotando la paleta.
+const themes = [
+  { soft: "var(--color-teal-soft)", strong: "var(--color-teal)", deco: "pat-checker", pc: "var(--color-teal)" },
+  { soft: "var(--color-bubble-soft)", strong: "var(--color-bubble)", deco: "pat-dots", pc: "var(--color-bubble)" },
+  { soft: "var(--color-lemon-soft)", strong: "var(--color-lemon)", deco: "pat-stripes", pc: "var(--color-lemon)" },
+  { soft: "var(--color-sky-soft)", strong: "var(--color-sky)", deco: "pat-grid", pc: "var(--color-sky)" },
+  { soft: "var(--color-grape-soft)", strong: "var(--color-grape)", deco: "pat-hstripes", pc: "var(--color-grape)" },
+];
+const t = themes[index % themes.length];
+// Posición del adorno: alterna esquinas para que la cuadrícula no se vea repetida
+const corners = [
+  "-top-10 -right-10 rounded-full",
+  "-bottom-12 -left-12 rounded-full",
+  "-top-8 -left-8 rotate-45",
+  "-right-12 -bottom-12 rotate-12",
+];
+const corner = corners[index % corners.length];
 ---
 
 <article
-  class="product-card reveal group relative flex cursor-pointer flex-col view-details-btn"
+  class="product-card group view-details-btn relative flex cursor-pointer flex-col"
   data-product-id={product.id}
 >
   <div
-    id={`tile-${product.id}`}
-    class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] transition-[background-color] duration-500"
-    style={`background-color: ${tint(first.hex)}`}
+    class="frame relative aspect-[4/3] overflow-hidden rounded-[1.4rem] transition-[transform,box-shadow] duration-200 group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
+    style={`background-color: ${t.soft}; --shadow: ${t.strong}`}
   >
     <div
-      class="absolute inset-x-[12%] bottom-[10%] h-[10%] rounded-[50%] bg-ink/15 blur-xl transition-transform duration-500 group-hover:scale-90"
+      class={`absolute h-28 w-28 opacity-70 ${t.deco} ${corner}`}
+      style={`--pc: ${t.pc}`}
     >
     </div>
+    <div class="absolute inset-x-[16%] bottom-[9%] h-[9%] rounded-[50%] bg-ink/15 blur-md"></div>
     <img
       id={`img-${product.id}`}
       src={first.imageUrl}
       alt={`${product.modelName} color ${first.name}`}
-      class="relative h-full w-full object-contain p-6 transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.04]"
+      class="relative h-full w-full object-contain p-5 mix-blend-multiply transition-transform duration-500 ease-out group-hover:-rotate-2 group-hover:scale-[1.05]"
       loading="lazy"
     />
 
     {
       discount > 0 && (
-        <span class="absolute top-4 left-4 rounded-full bg-sun px-3 py-1 text-sm font-bold text-ink">
+        <span class="absolute top-3 left-3 -rotate-6 rounded-lg border-2 border-ink bg-lemon px-2.5 py-0.5 text-sm font-extrabold text-ink">
           -{discount}%
         </span>
       )
     }
   </div>
 
-  <div class="flex flex-1 flex-col px-1 pt-4">
-    <div class="flex items-start justify-between gap-3">
-      <h3 class="font-display text-xl leading-tight font-bold text-ink">
-        {product.modelName}
-      </h3>
-      <div class="shrink-0 text-right">
-        <div class="font-display text-xl font-bold text-ink">
-          S/ {fmt(product.price)}
-        </div>
-        {
-          discount > 0 && (
-            <div class="text-sm text-ink-soft line-through">
-              S/ {fmt(product.oldPrice)}
-            </div>
-          )
-        }
-      </div>
+  <div class="flex flex-1 flex-col px-1 pt-5">
+    <h3 class="font-display text-[1.35rem] leading-tight text-ink">
+      {product.modelName}
+    </h3>
+
+    <div class="mt-1.5 flex items-baseline gap-2">
+      <span class="text-2xl font-extrabold text-ink">S/ {fmt(product.price)}</span>
+      {
+        discount > 0 && (
+          <span class="text-base font-medium text-ink-soft line-through decoration-bubble decoration-2">
+            S/ {fmt(product.oldPrice)}
+          </span>
+        )
+      }
     </div>
 
-    <div class="mt-3 flex items-center justify-between">
-      <div class="flex items-center gap-1.5">
+    <div class="mt-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2" role="group" aria-label="Colores disponibles">
         {
-          product.colors.map((color, index) => (
+          product.colors.map((color, i) => (
             <button
               type="button"
               class:list={[
-                "color-btn h-6 w-6 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(14,27,44,0.15)] transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                index === 0 && "ring-2 ring-ink ring-offset-1",
+                "color-btn h-7 w-7 rounded-full border-[2.5px] border-ink transition-transform hover:scale-110",
+                i === 0 && "is-active",
               ]}
               style={`background-color: ${color.hex}`}
               title={color.name}
               data-product-id={product.id}
               data-image-url={color.imageUrl}
-              data-tint={tint(color.hex)}
               data-color-name={color.name}
               aria-label={`Ver color ${color.name}`}
+              aria-pressed={i === 0 ? "true" : "false"}
             />
           ))
         }
       </div>
       <button
         type="button"
-        class="view-details-btn text-sm font-semibold text-brand transition-colors group-hover:text-brand-deep"
+        class="view-details-btn rounded-lg border-2 border-ink bg-white px-3 py-1.5 text-sm font-bold text-ink transition-colors group-hover:bg-ink group-hover:text-white"
         data-product-id={product.id}
       >
-        Ver detalles <span aria-hidden="true">→</span>
+        Ver detalles
       </button>
     </div>
   </div>
 </article>
 
+<style>
+  .color-btn.is-active {
+    box-shadow:
+      0 0 0 2.5px #fff,
+      0 0 0 5px var(--color-ink);
+  }
+  .product-card:hover .frame {
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+</style>
+
 <script>
   function selectColor(btn: HTMLButtonElement) {
-    const { productId, imageUrl, tint, colorName } = btn.dataset;
+    const { productId, imageUrl, colorName } = btn.dataset;
     const img = document.getElementById(`img-${productId}`) as HTMLImageElement | null;
-    const tile = document.getElementById(`tile-${productId}`);
     if (img && imageUrl) {
       img.src = imageUrl;
       img.alt = img.alt.replace(/color .*$/, `color ${colorName}`);
     }
-    if (tile && tint) tile.style.backgroundColor = tint;
-
     btn
       .closest(".product-card")
-      ?.querySelectorAll(".color-btn")
-      .forEach((b) => b.classList.remove("ring-2", "ring-ink", "ring-offset-1"));
-    btn.classList.add("ring-2", "ring-ink", "ring-offset-1");
+      ?.querySelectorAll<HTMLButtonElement>(".color-btn")
+      .forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+    btn.classList.add("is-active");
+    btn.setAttribute("aria-pressed", "true");
   }
 
   document.querySelectorAll<HTMLButtonElement>(".color-btn").forEach((btn) => {

@@ -1,5 +1,6 @@
 ---
 import WhatsAppIcon from "./WhatsAppIcon.astro";
+import Shape from "./Shape.astro";
 
 interface Props {
   count: number;
@@ -11,156 +12,156 @@ const { count, maxDiscount, minPrice } = Astro.props;
 const year = new Date().getFullYear();
 const waHref =
   "https://wa.me/51953756113?text=Hola!%20Me%20interesa%20comprar!%20%C2%BFMe%20puede%20dar%20m%C3%A1s%20informaci%C3%B3n%3F";
+
+// Mosaico de 4x3 baldosas, como un collage Memphis.
+// bg: color de fondo · pat: patrón · pc: color del patrón · shape: figura opcional
+const tiles = [
+  { bg: "var(--color-teal)", pat: "pat-dots", pc: "var(--color-ink)" },
+  { bg: "var(--color-bubble)", pat: "", pc: "", shape: { kind: "half", fill: "var(--color-lemon)" } },
+  { bg: "var(--color-lemon)", pat: "pat-checker", pc: "var(--color-grape)" },
+  { bg: "var(--color-sky)", pat: "pat-squiggle", pc: "" },
+  { bg: "var(--color-grape)", pat: "pat-stripes", pc: "var(--color-bubble)" },
+  { bg: "var(--color-lemon)", pat: "", pc: "", shape: { kind: "triangle", fill: "var(--color-bubble)" } },
+  { bg: "var(--color-teal)", pat: "pat-grid", pc: "rgba(38,36,81,.35)" },
+  { bg: "var(--color-bubble)", pat: "pat-dots", pc: "var(--color-lemon)" },
+  { bg: "var(--color-sky)", pat: "pat-hstripes", pc: "rgba(255,255,255,.55)" },
+  { bg: "var(--color-teal)", pat: "pat-checker", pc: "var(--color-ink)" },
+  { bg: "var(--color-grape)", pat: "", pc: "", shape: { kind: "ring", fill: "var(--color-teal)" } },
+  { bg: "var(--color-lemon)", pat: "pat-squiggle", pc: "" },
+];
 ---
 
 <section class="relative overflow-x-clip pt-24 md:pt-28">
+  <!-- Confeti de fondo -->
+  <div class="pat-squiggle absolute inset-0 -z-10 opacity-[0.07]"></div>
+
   <div
-    class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 md:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-6 lg:pb-24"
+    class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 md:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-10 lg:pb-28"
   >
     <!-- Texto -->
     <div class="relative z-10 text-center lg:text-left">
+      <Shape kind="circle" fill="var(--color-lemon)" class="bob absolute -top-10 -left-16 -z-10 hidden h-20 w-20 opacity-90 lg:block" />
+      <Shape kind="zigzag" fill="var(--color-teal)" class="absolute top-1/2 -right-2 hidden h-12 w-24 lg:block" />
+
       <span
-        class="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-ink-soft"
+        class="inline-block -rotate-2 rounded-lg border-[3px] border-ink bg-bubble px-3 py-1 font-bold text-white"
       >
-        <span class="h-2 w-2 rounded-full bg-brand"></span>
-        Nueva colección {year}
+        Colección {year}
       </span>
 
       <h1
-        class="mt-6 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] text-ink"
+        class="stamp mt-6 font-display text-[clamp(2.9rem,6.6vw,5.4rem)] leading-[0.98] text-ink"
       >
-        Diversión<br />
-        sobre
-        <span class="relative inline-block text-brand">
-          ruedas
-          <svg
-            class="absolute -bottom-2 left-0 w-full text-sun md:-bottom-3"
-            viewBox="0 0 300 24"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 16C60 6 150 4 296 12"
-              stroke="currentColor"
-              stroke-width="9"
-              stroke-linecap="round"></path>
-          </svg>
-        </span>
+        Diversión sobre ruedas
       </h1>
 
-      <p
-        class="mx-auto mt-7 max-w-md text-lg leading-relaxed text-ink-soft md:text-xl lg:mx-0"
-      >
+      <p class="mx-auto mt-7 max-w-[34ch] text-lg leading-relaxed text-ink-soft md:text-xl lg:mx-0">
         Carritos a batería, cuatrimotos y triciclos para niños. Seguridad,
         potencia y estilo en cada modelo.
       </p>
 
-      <div
-        class="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-      >
+      <div class="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
         <a
           href="#catalogo"
-          class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-base font-semibold text-paper transition-transform hover:-translate-y-0.5 sm:w-auto"
+          class="btn inline-flex w-full items-center justify-center rounded-xl bg-lemon px-7 py-4 text-lg font-bold text-ink sm:w-auto"
+          style="--shadow: var(--color-bubble)"
         >
           Ver los {count} modelos
-          <span
-            class="transition-transform group-hover:translate-x-1"
-            aria-hidden="true">→</span
-          >
         </a>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-base font-semibold text-ink transition-colors hover:border-ink hover:bg-white sm:w-auto"
+          class="btn inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-lg font-bold text-ink sm:w-auto"
+          style="--shadow: var(--color-teal)"
         >
           <WhatsAppIcon class="h-5 w-5 text-whatsapp" />
           Pedir por WhatsApp
         </a>
       </div>
 
-      <dl
-        class="mx-auto mt-12 grid max-w-md grid-cols-3 divide-x divide-line border-t border-line pt-6 lg:mx-0"
-      >
-        <div class="px-2 first:pl-0">
-          <dt class="text-xs tracking-wide text-ink-soft uppercase">Modelos</dt>
-          <dd class="font-display text-3xl font-bold">{count}</dd>
-        </div>
-        <div class="px-4">
-          <dt class="text-xs tracking-wide text-ink-soft uppercase">Hasta</dt>
-          <dd class="font-display text-3xl font-bold">-{maxDiscount}%</dd>
-        </div>
-        <div class="px-4">
-          <dt class="text-xs tracking-wide text-ink-soft uppercase">Desde</dt>
-          <dd class="font-display text-3xl font-bold">S/{minPrice}</dd>
-        </div>
-      </dl>
+      <ul class="mt-10 flex flex-wrap justify-center gap-3 font-semibold lg:justify-start">
+        <li class="rotate-1 rounded-full border-2 border-ink bg-teal-soft px-4 py-1.5">
+          {count} modelos
+        </li>
+        <li class="-rotate-1 rounded-full border-2 border-ink bg-bubble-soft px-4 py-1.5">
+          Hasta {maxDiscount}% de descuento
+        </li>
+        <li class="rotate-1 rounded-full border-2 border-ink bg-lemon-soft px-4 py-1.5">
+          Desde S/ {minPrice}
+        </li>
+      </ul>
     </div>
 
-    <!-- Escaparate -->
-    <div class="relative">
-      <div class="relative aspect-[5/4] lg:aspect-[6/5]">
-        <!-- Fondo del panel (solo el fondo se recorta; los carritos se salen) -->
-        <div class="absolute inset-0 overflow-hidden rounded-[2.5rem] bg-brand">
-          <svg
-            class="absolute inset-0 h-full w-full text-white/10"
-            viewBox="0 0 600 500"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-          >
-            <g fill="none" stroke="currentColor" stroke-width="2">
-              <ellipse cx="300" cy="430" rx="520" ry="150"></ellipse>
-              <ellipse cx="300" cy="430" rx="420" ry="110"></ellipse>
-              <ellipse cx="300" cy="430" rx="320" ry="72"></ellipse>
-            </g>
-          </svg>
-          <div
-            class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-deep/70 to-transparent"
-          >
-          </div>
-        </div>
+    <!-- Mosaico con los carritos -->
+    <div class="relative mx-auto w-full max-w-[640px]">
+      <Shape kind="triangle" fill="var(--color-teal)" class="bob absolute -top-10 -left-6 z-0 h-20 w-20 rotate-12" style="--r: 12deg" />
+      <Shape kind="squiggle" fill="var(--color-grape)" class="absolute -right-4 -bottom-10 z-0 h-14 w-36" />
 
-        <!-- Carritos: rise anima la entrada en el contenedor; el hover va en la imagen -->
-        <div
-          class="hero-car rise absolute bottom-[22%] left-[-10%] z-10 w-[64%] hover:z-30 md:left-[-16%]"
-          style="animation-delay: 0.15s"
-        >
-          <img
-            src="/images/rosa.webp"
-            alt="Cuatrimoto rosada"
-            class="w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:-rotate-3 hover:scale-110"
-          />
-        </div>
-        <div
-          class="hero-car rise absolute right-[-10%] bottom-[24%] z-10 w-[64%] hover:z-30 md:right-[-16%]"
-          style="animation-delay: 0.3s"
-        >
-          <img
-            src="/images/azul.webp"
-            alt="UTV azul"
-            class="w-full drop-shadow-[0_30px_30px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:rotate-3 hover:scale-110"
-          />
-        </div>
-        <div class="hero-car rise absolute bottom-[-6%] left-[7%] z-20 w-[86%] hover:z-30">
-          <img
-            src="/images/verde.webp"
-            alt="Raptor X1 verde camuflado"
-            class="w-full drop-shadow-[0_40px_35px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:-translate-y-4 hover:scale-110"
-          />
-        </div>
+      <div
+        class="frame relative z-10 grid aspect-[4/3] grid-cols-4 grid-rows-3 overflow-hidden rounded-[1.75rem]"
+        style="--shadow: var(--color-ink)"
+      >
+        {
+          tiles.map((t, i) => (
+            <div
+              class={`tile-pop relative ${t.pat}`}
+              style={`background-color: ${t.bg}; --pc: ${t.pc}; animation-delay: ${i * 0.05}s`}
+            >
+              {t.shape && (
+                <Shape kind={t.shape.kind as any} fill={t.shape.fill} class="absolute inset-[18%] h-[64%] w-[64%]" />
+              )}
+            </div>
+          ))
+        }
       </div>
 
-      <!-- Sticker de descuento -->
+      <!-- Carritos: se salen del mosaico y reaccionan al pasar el ratón -->
       <div
-        class="absolute -top-4 right-4 z-40 grid h-24 w-24 rotate-12 place-items-center rounded-full bg-sun text-center text-ink shadow-lg md:-top-6 md:right-8 md:h-32 md:w-32"
+        class="drive-in absolute bottom-[26%] left-[-8%] z-20 w-[60%] hover:z-40 md:left-[-14%]"
+        style="--from: -80px; animation-delay: 0.65s"
       >
-        <div class="leading-none">
-          <div class="text-[10px] font-semibold tracking-widest uppercase md:text-xs">
-            Hasta
-          </div>
-          <div class="font-display text-3xl font-extrabold md:text-5xl">
-            -{maxDiscount}%
+        <img
+          src="/images/rosa.webp"
+          alt="Cuatrimoto rosada"
+          class="w-full drop-shadow-[8px_10px_0_rgba(38,36,81,0.25)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:-rotate-3 hover:scale-110"
+        />
+      </div>
+      <div
+        class="drive-in absolute right-[-8%] bottom-[28%] z-20 w-[60%] hover:z-40 md:right-[-14%]"
+        style="--from: 80px; animation-delay: 0.8s"
+      >
+        <img
+          src="/images/azul.webp"
+          alt="UTV azul"
+          class="w-full drop-shadow-[8px_10px_0_rgba(38,36,81,0.25)] transition-transform duration-500 ease-out hover:-translate-y-3 hover:rotate-3 hover:scale-110"
+        />
+      </div>
+      <div
+        class="drive-in absolute bottom-[-10%] left-[8%] z-30 w-[84%] hover:z-40"
+        style="--from: 0px; animation-delay: 0.95s"
+      >
+        <img
+          src="/images/verde.webp"
+          alt="Raptor X1 verde camuflado"
+          class="w-full drop-shadow-[10px_14px_0_rgba(38,36,81,0.3)] transition-transform duration-500 ease-out hover:-translate-y-4 hover:scale-110"
+        />
+      </div>
+
+      <!-- Sello de descuento en estrella -->
+      <div class="absolute -top-8 -right-4 z-50 h-28 w-28 rotate-12 md:-right-8 md:h-36 md:w-36">
+        <svg viewBox="0 0 100 100" class="absolute inset-0 h-full w-full" aria-hidden="true">
+          <path
+            d="M50 3l7 13 14-6 2 15 15 1-5 14 12 9-12 9 5 14-15 1-2 15-14-6-7 13-7-13-14 6-2-15-15-1 5-14L3 50l12-9-5-14 15-1 2-15 14 6z"
+            fill="var(--color-lemon)"
+            stroke="var(--color-ink)"
+            stroke-width="3.5"
+            stroke-linejoin="round"></path>
+        </svg>
+        <div class="relative grid h-full place-items-center text-center leading-none text-ink">
+          <div>
+            <div class="text-xs font-bold md:text-sm">hasta</div>
+            <div class="font-display text-2xl md:text-4xl">-{maxDiscount}%</div>
           </div>
         </div>
       </div>

@@ -1,0 +1,86 @@
+---
+// Figuras Memphis sueltas: decoración con borde marino y relleno de color.
+type Kind =
+  | "circle"
+  | "triangle"
+  | "squiggle"
+  | "zigzag"
+  | "half"
+  | "ring"
+  | "bolt"
+  | "cross"
+  | "square";
+
+interface Props {
+  kind: Kind;
+  fill?: string;
+  class?: string;
+  style?: string;
+}
+
+const { kind, fill = "var(--color-lemon)", class: className = "", style } = Astro.props;
+const ink = "var(--color-ink)";
+---
+
+<svg
+  class={`pointer-events-none ${className}`}
+  style={style}
+  viewBox="0 0 100 100"
+  fill="none"
+  aria-hidden="true"
+>
+  {kind === "circle" && <circle cx="50" cy="50" r="44" fill={fill} stroke={ink} stroke-width="5" />}
+  {
+    kind === "triangle" && (
+      <path d="M50 8 94 88H6Z" fill={fill} stroke={ink} stroke-width="5" stroke-linejoin="round" />
+    )
+  }
+  {
+    kind === "squiggle" && (
+      <path
+        d="M4 50c8-18 16 18 24 0s16 18 24 0 16 18 24 0 16 18 20 0"
+        stroke={fill}
+        stroke-width="9"
+        stroke-linecap="round"
+      />
+    )
+  }
+  {
+    kind === "zigzag" && (
+      <path
+        d="M4 62 20 38l16 24 16-24 16 24 16-24 12 18"
+        stroke={fill}
+        stroke-width="9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    )
+  }
+  {
+    kind === "half" && (
+      <path d="M6 70a44 44 0 0 1 88 0Z" fill={fill} stroke={ink} stroke-width="5" stroke-linejoin="round" />
+    )
+  }
+  {
+    kind === "square" && (
+      <rect x="10" y="10" width="80" height="80" rx="14" fill={fill} stroke={ink} stroke-width="5" transform="rotate(-8 50 50)" />
+    )
+  }
+  {kind === "ring" && <circle cx="50" cy="50" r="38" stroke={fill} stroke-width="14" />}
+  {
+    kind === "bolt" && (
+      <path
+        d="M58 4 18 58h28l-8 38 44-58H52Z"
+        fill={fill}
+        stroke={ink}
+        stroke-width="5"
+        stroke-linejoin="round"
+      />
+    )
+  }
+  {
+    kind === "cross" && (
+      <path d="M50 14v72M14 50h72" stroke={fill} stroke-width="12" stroke-linecap="round" />
+    )
+  }
+</svg>
