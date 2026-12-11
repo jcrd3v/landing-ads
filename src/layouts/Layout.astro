@@ -23,11 +23,23 @@ const { title } = Astro.props;
 		/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#ffd43b" />
-		<link rel="icon" type="image/webp" href="/icono.webp" />
+		<link rel="icon" type="image/webp" href="/icono-64.webp" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
 	<body class="min-h-screen overflow-x-hidden">
 		<slot />
+
+		<script>
+			// Los navegadores internos de TikTok, Instagram y Facebook a veces
+			// ignoran target="_blank" y el botón de WhatsApp no hace nada.
+			// Ahí abrimos WhatsApp en la misma pestaña para que siempre funcione.
+			const inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+			if (inApp) {
+				document
+					.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me"], a#modal-whatsapp-btn')
+					.forEach((a) => a.removeAttribute("target"));
+			}
+		</script>
 	</body>
 </html>

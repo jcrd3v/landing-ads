@@ -32,6 +32,10 @@
   body {
     @apply bg-white font-sans text-ink antialiased;
   }
+  /* Evita que la página de fondo se desplace con el detalle abierto */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   ::selection {
     background: var(--color-lemon);
     color: var(--color-ink);

@@ -10,10 +10,10 @@ const { products = [] } = Astro.props;
 
 <dialog
   id="product-modal"
-  class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm bg-transparent p-0 w-full max-w-5xl rounded-[2rem] shadow-2xl m-auto"
+  class="backdrop:bg-ink/60 backdrop:backdrop-blur-sm bg-transparent p-0 w-[calc(100%-1.5rem)] max-w-5xl rounded-[2rem] m-auto"
 >
   <div
-    class="frame bg-white rounded-[1.75rem] overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh] text-ink" style="--shadow: var(--color-bubble)"
+    class="frame bg-white rounded-[1.75rem] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row max-h-[88dvh] md:max-h-[85vh] text-ink" style="--shadow: var(--color-bubble)"
   >
     <!-- Close Button -->
     <button
@@ -47,7 +47,7 @@ const { products = [] } = Astro.props;
 
     <!-- Details Section -->
     <div
-      class="w-full md:w-1/2 p-8 pb-24 md:pb-8 flex flex-col overflow-y-auto relative"
+      class="w-full md:w-1/2 p-6 pb-32 sm:p-8 sm:pb-32 md:pb-8 flex flex-col md:overflow-y-auto relative"
     >
       <h2 id="modal-title" class="stamp font-display text-4xl leading-tight mb-3 pr-12" style="--stamp-a: var(--color-lemon); --stamp-b: var(--color-teal)">
         Nombre Modelo
